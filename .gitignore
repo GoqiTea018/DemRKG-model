@@ -43,3 +43,14 @@ Thumbs.db
 **/split_*.ipynb
 **/plot_graph.ipynb
 **/Graph.ipynb
+
+# Only notebooks and Python sources are versioned
+*.json
+*.tsv
+*.txt
+*.html
+*.pdf
+*.png
+*.css
+*.js
+.idea/
