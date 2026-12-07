@@ -2,18 +2,15 @@
 
 This branch (`baseline`) holds the baseline experiments for *ReKAT: Relationally Refined Knowledge-Augmented Transformer for Neurodegenerative Disease Diagnosis*. The models combine imaging, patient clinical records, and knowledge-graph information for four cohorts: ADNI, AIBL, NACC, and PPMI.
 
-> **Main method:** ReKAT, together with the **DemRKGL** and **PrimeKGL** pipelines and the shared experiment runner, is maintained on the [`clinicalKG`](https://github.com/GoqiTea018/DemRKG-model/tree/clinicalKG) branch, which is the default branch of this repository. Use this `baseline` branch for the baseline models that ReKAT is compared against.
+ReKAT, the DemRKGL and PrimeKGL pipelines, and the shared experiment runner are on the [`clinicalKG`](https://github.com/GoqiTea018/DemRKG-model/tree/clinicalKG) branch, the default branch of this repository. This `baseline` branch holds the models that ReKAT is compared against.
 
 ## 1. Overview
 
-This branch provides:
+The branch has two- and three-modality diagnostic models (MM-Transformer, AlignMamba, CAMera) and knowledge-guided Transformer and Perceiver variants. One set of variants concatenates TransE embeddings. The others use one of three knowledge graphs:
 
-- Two- and three-modality diagnostic models (MM-Transformer, AlignMamba, CAMera);
-- Knowledge-guided variants that concatenate TransE embeddings;
-- Knowledge-guided Transformer and Perceiver variants with three knowledge sources:
-  - **CustomKG**, a privately built knowledge graph;
-  - **DemRKG**, the refined dementia-related subgraph (named `DemRKG` throughout the code and file names);
-  - **PrimeKG**, the public medical knowledge graph.
+- CustomKG, a privately built knowledge graph;
+- DemRKG, the refined dementia-related subgraph, named `DemRKG` throughout the code and file names;
+- PrimeKG, the public medical knowledge graph.
 
 ## 2. Repository layout
 
@@ -48,10 +45,12 @@ AIBL, NACC, and PPMI provide the same variants as `<COHORT>_2modal.ipynb` and `<
 
 ### Other files
 
-- **Clinical tables:** `ADNI.csv`, `AD.csv`, `mci.csv`, `normal.csv` (ADNI); `AIBL.csv`, `AD.csv`, `MCI.csv`, `NC.csv` (AIBL); `NACC_ad.csv`, `NACC_mci.csv`, `NACC_normal.csv` (NACC); `control.csv`, `PD1.csv`, `prodromal.csv`, `swedd.csv` (PPMI).
-- **Imaging data:** NIfTI volumes in cohort-specific MRI folders.
-- **`model1.py`:** image encoder, clinical feature encoder, multimodal fusion modules, and knowledge-guided layers for each cohort.
-- **Knowledge graphs:** `<COHORT>/CustomKG/`, `<COHORT>/DemRKG/`, and `<COHORT>/PrimeKG/`.
+| Content | Location |
+| --- | --- |
+| Clinical tables | ADNI: `ADNI.csv`, `AD.csv`, `mci.csv`, `normal.csv`. AIBL: `AIBL.csv`, `AD.csv`, `MCI.csv`, `NC.csv`. NACC: `NACC_ad.csv`, `NACC_mci.csv`, `NACC_normal.csv`. PPMI: `control.csv`, `PD1.csv`, `prodromal.csv`, `swedd.csv`. |
+| Imaging data | NIfTI volumes in the cohort's MRI folders |
+| `model1.py` | Image encoder, clinical feature encoder, multimodal fusion modules, and knowledge-guided layers for each cohort |
+| Knowledge graphs | `<COHORT>/CustomKG/`, `<COHORT>/DemRKG/`, `<COHORT>/PrimeKG/` |
 
 ## 3. Knowledge graphs
 
