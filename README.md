@@ -58,7 +58,7 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
     analysis/                         # Generated predictions, metrics, and checkpoints
     kg.csv                              # Original PrimeKG for graph generation
     ADNI/
-      ADNI诊断.csv
+      ADNI_clinical.csv
       AD.csv
       ad_nii_KG/
       mci.csv
@@ -75,7 +75,7 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
         CustomKG-ADNI.npy
         CustomKG-ADNI.txt
     AIBL/
-      AIBL诊断.csv
+      AIBL_clinical.csv
       AD.csv
       AD/
       MCI.csv
@@ -92,7 +92,7 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
         CustomKG-AIBL.npy
         CustomKG-AIBL.txt
     NACC/
-      NACC诊断.csv
+      NACC_clinical.csv
       NACC_ad.csv
       NACC_nii_ad/
       NACC_mci.csv
@@ -109,7 +109,7 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
         CustomKG-NACC.npy
         CustomKG-NACC.txt
     PPMI/
-      PPMI诊断.csv
+      PPMI_clinical.csv
       PD1.csv
       PD/
       control.csv

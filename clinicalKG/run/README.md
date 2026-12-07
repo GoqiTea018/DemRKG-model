@@ -37,7 +37,7 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
 <DATA_ROOT>/
   kg.csv                              # Original PrimeKG for graph generation
   ADNI/
-    ADNI诊断.csv
+    ADNI_clinical.csv
     AD.csv
     ad_nii_KG/
     mci.csv
@@ -54,7 +54,7 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
       CustomKG-ADNI.npy
       CustomKG-ADNI.txt
   AIBL/
-    AIBL诊断.csv
+    AIBL_clinical.csv
     AD.csv
     AD/
     MCI.csv
@@ -71,7 +71,7 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
       CustomKG-AIBL.npy
       CustomKG-AIBL.txt
   NACC/
-    NACC诊断.csv
+    NACC_clinical.csv
     NACC_ad.csv
     NACC_nii_ad/
     NACC_mci.csv
@@ -88,7 +88,7 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
       CustomKG-NACC.npy
       CustomKG-NACC.txt
   PPMI/
-    PPMI诊断.csv
+    PPMI_clinical.csv
     PD1.csv
     PD/
     control.csv
@@ -116,10 +116,10 @@ Manually prepare the cohort clinical CSVs and NIfTI MRI files. Place all listed 
 
 | Cohort directory | Diagnosis CSV | Classification CSV → NIfTI directory |
 | --- | --- | --- |
-| ADNI | `ADNI诊断.csv` | `AD.csv` → `ad_nii_KG/`, `mci.csv` → `NC_nii_KG/`, `normal.csv` → `normal_nii_kg/` |
-| AIBL | `AIBL诊断.csv` | `AD.csv` → `AD/`, `MCI.csv` → `MCI/`, `NC.csv` → `NC/` |
-| NACC | `NACC诊断.csv` | `NACC_ad.csv` → `NACC_nii_ad/`, `NACC_mci.csv` → `NACC_mci/`, `NACC_normal.csv` → `NACC_nii_no/` |
-| PPMI | `PPMI诊断.csv` | `PD1.csv` → `PD/`, `control.csv` → `Control/`, `prodromal.csv` → `Prodromal/`, `swedd.csv` → `SWEDD/` |
+| ADNI | `ADNI_clinical.csv` | `AD.csv` → `ad_nii_KG/`, `mci.csv` → `NC_nii_KG/`, `normal.csv` → `normal_nii_kg/` |
+| AIBL | `AIBL_clinical.csv` | `AD.csv` → `AD/`, `MCI.csv` → `MCI/`, `NC.csv` → `NC/` |
+| NACC | `NACC_clinical.csv` | `NACC_ad.csv` → `NACC_nii_ad/`, `NACC_mci.csv` → `NACC_mci/`, `NACC_normal.csv` → `NACC_nii_no/` |
+| PPMI | `PPMI_clinical.csv` | `PD1.csv` → `PD/`, `control.csv` → `Control/`, `prodromal.csv` → `Prodromal/`, `swedd.csv` → `SWEDD/` |
 
 For ADNI, organize the extracted `MRI/` files into the three folders using the MRI identifiers in the classification CSVs. Place all three NACC MRI folders in the same cohort directory.
 

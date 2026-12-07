@@ -58,7 +58,7 @@ Open the relevant notebook and execute its cells in order. The shared entry poin
 
 Manually prepare the cohort clinical CSVs and NIfTI MRI files. Place the CSVs alongside the extracted MRI folders for each cohort.
 
-The consolidated diagnosis tables (`ADNI诊断.csv`, `AIBL诊断.csv`, `NACC诊断.csv`, `PPMI诊断.csv`) are inputs to the DemRKG construction notebooks. The notebooks use the clinical records to build patient-to-graph mappings that associate each record with relevant DemRKG entities.
+The consolidated diagnosis tables (`ADNI_clinical.csv`, `AIBL_clinical.csv`, `NACC_clinical.csv`, `PPMI_clinical.csv`) are inputs to the DemRKG construction notebooks. The notebooks use the clinical records to build patient-to-graph mappings that associate each record with relevant DemRKG entities.
 
 The class-specific CSVs listed below contain the same records grouped by diagnostic label. The downstream classification notebooks combine samples from those tables and apply the cohort-specific training, validation, and test split protocol.
 
