@@ -36,3 +36,10 @@ datasets/
 .DS_Store
 Thumbs.db
 .vscode/
+# Local file-processing and visualization notebooks
+**/merge.ipynb
+**/check.ipynb
+**/check_and_move.ipynb
+**/split_*.ipynb
+**/plot_graph.ipynb
+**/Graph.ipynb

@@ -58,12 +58,12 @@ AIBL, NACC, and PPMI provide the same variants as `<COHORT>_2modal.ipynb` and `<
 | Directory | Contents |
 | --- | --- |
 | `CustomKG/` | `build-<COHORT>-CustomKG.ipynb`, training and validation triples, entity and relation indices |
-| `DemRKG/` | `Step1-Search-<COHORT>-DiseaseNames.ipynb`, `Step2-Search-<COHORT>-SeedNodes.ipynb`, `Step3-Build-<COHORT>-DemRKG.ipynb`, `Graph.ipynb`, and the `<COHORT>-DemRKG-*` indices |
+| `DemRKG/` | DemRKG construction: `Step1-Search-<COHORT>-DiseaseNames.ipynb`, `Step2-Search-<COHORT>-SeedNodes.ipynb`, `Step3-Build-<COHORT>-DemRKG.ipynb`, and the `<COHORT>-DemRKG-*` indices |
 | `PrimeKG/` | `Step3-Build-<COHORT>-PrimeKG.ipynb` and the `<COHORT>-PrimeKG-*` indices |
 
 The `DemRKG/` directory was previously named `DementiaHKG/`, and its files were named `<COHORT>-DementiaHKG-*`. Stored notebook outputs that were produced before the renaming still show the earlier names.
 
-`plot_graph.ipynb` in each `CustomKG/` directory draws the graph visualizations. [ADNI/ADNI-train-CustomKG.py](ADNI/ADNI-train-CustomKG.py) trains the ADNI CustomKG embeddings.
+[ADNI/ADNI-train-CustomKG.py](ADNI/ADNI-train-CustomKG.py) trains the ADNI CustomKG embeddings. The notebooks that merge and move cohort files and the scripts that draw the graph visualizations are kept locally and are not versioned.
 
 ## 4. Running the baselines
 
