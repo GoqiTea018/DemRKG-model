@@ -6,7 +6,7 @@ See the [run guide](clinicalKG/run/README.md) for cohort files, graph asset path
 
 Knowledge-guided diagnostic models that combine electronic health records (EHR), magnetic resonance imaging (MRI), and biomarkers (BM) across **ADNI, AIBL, NACC, and PPMI**.
 
-This branch provides two knowledge pipelines and a shared experiment runner for comparison with CustomKG.
+`clinicalKG` is the default branch of this repository. It holds the ReKAT method, the DemRKGL and PrimeKGL knowledge pipelines, and a shared experiment runner for comparison with CustomKG. The baseline models that ReKAT is compared against are on the [`baseline`](https://github.com/GoqiTea018/DemRKG-model/tree/baseline) branch.
 
 | Project | Knowledge source | Documentation |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The complete PrimeKG is encoded once with DistMult. Each cohort maps patient cli
 
 ![DemRKG construction: clinical seed alignment, degree-aware pruning, and entity representations](clinicalKG/docs/images/demrkg-workflow.png)
 
-Clinical fields and medical domain knowledge identify seed entities in PrimeKG. Neighborhood retrieval, type and relation filtering, and source-wise top-k selection produce DemRKG. DistMult embeddings support patient-specific knowledge activation and the downstream multimodal diagnostic model.
+The refined dementia subgraph is named `DemRKG` throughout the code and file names. Clinical fields and medical domain knowledge identify seed entities in PrimeKG. Neighborhood retrieval, type and relation filtering, and source-wise top-k selection produce DemRKG. DistMult embeddings support patient-specific knowledge activation and the downstream multimodal diagnostic model.
 
 ## Dataset
 
@@ -67,10 +67,10 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
       normal_nii_kg/
       PrimeKG/
         ADNI-PrimeKG-Raw-Entities.json
-      DementiaHKG/
-        ADNI-DementiaHKG-Embeddings.npy
-        ADNI-DementiaHKG-Entity2ID.json
-        ADNI-DementiaHKG-Entities.json
+      DemRKG/
+        ADNI-DemRKG-Embeddings.npy
+        ADNI-DemRKG-Entity2ID.json
+        ADNI-DemRKG-Entities.json
       CustomKG/
         CustomKG-ADNI.npy
         CustomKG-ADNI.txt
@@ -84,10 +84,10 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
       NC/
       PrimeKG/
         AIBL-PrimeKG-Raw-Entities.json
-      DementiaHKG/
-        AIBL-DementiaHKG-Embeddings.npy
-        AIBL-DementiaHKG-Entity2ID.json
-        AIBL-DementiaHKG-Entities.json
+      DemRKG/
+        AIBL-DemRKG-Embeddings.npy
+        AIBL-DemRKG-Entity2ID.json
+        AIBL-DemRKG-Entities.json
       CustomKG/
         CustomKG-AIBL.npy
         CustomKG-AIBL.txt
@@ -101,10 +101,10 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
       NACC_nii_no/
       PrimeKG/
         NACC-PrimeKG-Entities.json
-      DementiaHKG/
-        NACC-DementiaHKG-Embeddings.npy
-        NACC-DementiaHKG-Entity2ID.json
-        NACC-DementiaHKG-Entities.json
+      DemRKG/
+        NACC-DemRKG-Embeddings.npy
+        NACC-DemRKG-Entity2ID.json
+        NACC-DemRKG-Entities.json
       CustomKG/
         CustomKG-NACC.npy
         CustomKG-NACC.txt
@@ -120,10 +120,10 @@ Download the clinical CSVs, NIfTI volumes, and graph assets. Place the four coho
       SWEDD/
       PrimeKG/
         PPMI-PrimeKG-Entities.json
-      DementiaHKG/
-        PPMI-DementiaHKG-Embeddings.npy
-        PPMI-DementiaHKG-Entity2ID.json
-        PPMI-DementiaHKG-Entities.json
+      DemRKG/
+        PPMI-DemRKG-Embeddings.npy
+        PPMI-DemRKG-Entity2ID.json
+        PPMI-DemRKG-Entities.json
       CustomKG/
         CustomKG-PPMI.npy
         CustomKG-PPMI.txt

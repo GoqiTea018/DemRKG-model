@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .paths import CLINICALKG_ROOT, PROJECT_ROOT, ANALYSIS_ROOT, dataset_dir, full_primekg_dir, asset_path, result_path
+from .paths import CLINICALKG_ROOT, PROJECT_ROOT, ANALYSIS_ROOT, dataset_dir, full_primekg_dir, asset_path, result_path, canonical_graph, LEGACY_GRAPH_NAMES
 from .config import GRAPHS, SEEDS, EXPERIMENT_TAG, MRI, asset_names, notebook_path, model_path, auc_mode as dataset_auc_mode
 
 DATASET_CHOICES = {1: "ADNI", 2: "NACC", 3: "AIBL", 4: "PPMI"}
@@ -23,7 +23,7 @@ PRIMEKG_DEFINITION = (
     "One shared DistMult embedding and entity index for all cohorts."
 )
 LABELS = {"CustomKG": "CustomKG", "PrimeKG": "PrimeKG (Full original graph)",
-          "DementiaHKG": "DemRKG"}
+          "DemRKG": "DemRKG"}
 EVALUATION_PROTOCOL = {"model_selection": "final_epoch", "evaluation_split": "val",
                        "split": "original record-level stratified 64/16/20; random_state=32,30"}
 
@@ -200,6 +200,10 @@ def _clear_previous_run(folder, dataset, graph):
 
 def _matches_saved_manifest(saved, current):
     """Accept a recorded directory migration while retaining training provenance."""
+    former = LEGACY_GRAPH_NAMES.get(current["graph"])
+    if former and saved.get("graph") == former and current.get("notebook_sha256"):
+        # Results saved under the former graph name remain valid after the DemRKG renaming.
+        saved = dict(saved, graph=current["graph"], notebook_sha256=current["notebook_sha256"])
     if saved == current:
         return True
     migration = CLINICALKG_ROOT / "run" / "record" / "ALL_notebook_layout_migration_2026-10-31.json"
@@ -260,7 +264,7 @@ def _validate_saved_definitions(output_root, dataset, graphs):
         if not path.is_file():
             raise FileNotFoundError(f"No provenance for this result: {path}. Use results from this notebook's training stage.")
         manifest = json.loads(path.read_text(encoding="utf-8"))
-        if manifest.get("dataset") != dataset or manifest.get("graph") != graph:
+        if manifest.get("dataset") != dataset or canonical_graph(manifest.get("graph")) != graph:
             raise ValueError(f"Dataset/graph mismatch: {path}")
         if manifest.get("training_seeds") != list(SEEDS):
             raise ValueError(f"Seed configuration mismatch: {path}")
@@ -320,7 +324,7 @@ def run_statistics(output_root, dataset, metrics=("f1", "accuracy", "auc"),
     from .kg_ablation_stats import read_predictions, aligned_arrays, paired_comparison
     if resamples < 100:
         raise ValueError("Use at least 100 resamples")
-    if "DementiaHKG" not in graphs or "PrimeKG" not in graphs:
+    if "DemRKG" not in graphs or "PrimeKG" not in graphs:
         raise ValueError("Include both DemRKG and Full PrimeKG")
     missing = []
     for graph in graphs:
@@ -349,15 +353,15 @@ def run_statistics(output_root, dataset, metrics=("f1", "accuracy", "auc"),
         definition = json.loads(definition_path.read_text(encoding="utf-8"))
         if all(definition.get(key) == value for key, value in cache_key.items()):
             cached = pd.read_csv(statistics_path)
-            expected = {(metric, LABELS[graph]) for metric in metrics for graph in graphs if graph != "DementiaHKG"}
+            expected = {(metric, LABELS[graph]) for metric in metrics for graph in graphs if graph != "DemRKG"}
             if (len(cached) == len(expected) and {tuple(row) for row in cached[["metric", "baseline"]].to_numpy()} == expected):
                 print(f"{dataset}: 读取已保存的五指标统计结果，预测文件与统计参数一致。", flush=True)
                 return metric_table(output_root, dataset, graphs), cached
     # Read all configured-seed predictions once, so each metric uses the same snapshot.
     predictions = {graph: read_predictions(Path(output_root), dataset, graph) for graph in graphs}
-    reference = predictions["DementiaHKG"]
+    reference = predictions["DemRKG"]
     comparisons = {graph: aligned_arrays(reference, predictions[graph], "patient")
-                   for graph in graphs if graph != "DementiaHKG"}
+                   for graph in graphs if graph != "DemRKG"}
     auc_mode = dataset_auc_mode(dataset)
     all_rows = []
     for metric in metrics:
@@ -365,7 +369,7 @@ def run_statistics(output_root, dataset, metrics=("f1", "accuracy", "auc"),
             raise ValueError(metric)
         rows = []
         for graph in graphs:
-            if graph == "DementiaHKG":
+            if graph == "DemRKG":
                 continue
             print(f"{dataset}: paired patient-level {metric}, DemRKG vs {LABELS[graph]} "
                   f"({resamples} bootstrap + {resamples} permutations)", flush=True)

@@ -104,7 +104,7 @@ Paths are centralized in [run/common/paths.py](run/common/paths.py). Place each 
 | `CLINICALKG_RAW_KG` | Path to the complete raw PrimeKG `kg.csv` |
 | `CLINICALKG_FULL_PRIMEKG_DIR` | Directory containing existing Full PrimeKG embeddings and indices |
 
-The `run/<DATASET>/` directory takes precedence over the corresponding directory under `CLINICALKG_PROJECT_ROOT`. Cohort-specific CSV and MRI folder names are defined in [run/common/config.py](run/common/config.py). Graph assets can reside in the method directory or in the cohort's `CustomKG/`, `PrimeKG/`, or `DementiaHKG/` directory.
+The `run/<DATASET>/` directory takes precedence over the corresponding directory under `CLINICALKG_PROJECT_ROOT`. Cohort-specific CSV and MRI folder names are defined in [run/common/config.py](run/common/config.py). Graph assets can reside in the method directory or in the cohort's `CustomKG/`, `PrimeKG/`, or `DemRKG/` directory. DemRKG was named `DementiaHKG` in earlier versions: assets and saved results that still use the former name are resolved automatically, and new files use `DemRKG`.
 
 Shared Full PrimeKG embeddings are resolved from `shared/FullPrimeKG/` or existing `PrimeKGL/PrimeKG-*` files. Raw data, embeddings, patient mappings, and experiment outputs are stored locally; workflow figures are included in the repository.
 
@@ -112,7 +112,7 @@ Shared Full PrimeKG embeddings are resolved from `shared/FullPrimeKG/` or existi
 
 1. **Pretrain Full PrimeKG:** open [PrimeKGL/Full_PrimeKG.ipynb](PrimeKGL/Full_PrimeKG.ipynb). The four cohorts share one DistMult pretraining run. Set `RESUME=True` to continue an interrupted run.
 2. **Prepare patient mappings and DemRKG:** follow the [PrimeKGL](PrimeKGL/README.md) and [DemRKGL](KAMT_DemRKG/README.md) guides.
-3. **Train a single configuration:** open the cohort's diagnostic training notebook in the relevant method directory. CustomKG training notebooks are in `run/`.
+3. **Train a single configuration:** open the cohort's diagnostic training notebook in the relevant method directory: `KAMT_DemRKG/<DATASET>_3modal_DemRKG.ipynb`, `PrimeKGL/<DATASET>_3modal_PrimeKG.ipynb`, or `run/<DATASET>_3modal_CustomKG.ipynb`.
 4. **Run the shared comparison:** open [run/Run_Experiments.ipynb](run/Run_Experiments.ipynb) and configure the cohort, seed count, and run mode.
 
 | Notebook option | Behavior |
@@ -147,7 +147,7 @@ For a five-seed ADNI run:
 analysis/ADNI_seeds_11-23-37-51-67_PrimeKG_seed_11.csv
 analysis/ADNI_seeds_11-23-37-51-67_PrimeKG_history_seed_11.csv
 analysis/ADNI_seeds_11-23-37-51-67_PrimeKG_last_seed_11.pt
-analysis/ADNI_seeds_11-23-37-51-67_DementiaHKG_summary.csv
+analysis/ADNI_seeds_11-23-37-51-67_DemRKG_summary.csv
 analysis/ADNI_seeds_11-23-37-51-67_metrics_mean_sd.csv
 analysis/ADNI_seeds_11-23-37-51-67_paired_statistics.csv
 analysis/ADNI_seeds_11-23-37-51-67_training_curves.png

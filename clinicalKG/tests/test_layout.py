@@ -50,8 +50,7 @@ else:
         for dataset in DATASETS:
             for graph in GRAPHS:
                 entry = notebook_path(dataset, graph)
-                expected = "DemRKG" if graph == "DementiaHKG" else graph
-                self.assertEqual(entry.name, f"{dataset}三模态+{expected}.ipynb")
+                self.assertEqual(entry.name, f"{dataset}_3modal_{graph}.ipynb")
                 self.assertTrue(model_path(dataset, graph).is_file())
                 self.assertGreater(len(training_cells(dataset, graph)), 8)
         for entry in paths.CLINICALKG_ROOT.rglob("*.ipynb"):

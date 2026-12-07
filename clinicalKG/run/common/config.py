@@ -19,7 +19,7 @@ if not SEEDS or len(SEEDS) != len(set(SEEDS)) or any(seed < 0 or seed >= 2**32 f
     raise ValueError("KG_ABLATION_SEEDS must contain distinct integers in [0, 2**32)")
 EXPERIMENT_TAG = "seeds_" + "-".join(map(str, SEEDS))
 DATASETS = ("ADNI", "AIBL", "NACC", "PPMI")
-GRAPHS = ("CustomKG", "PrimeKG", "DementiaHKG")
+GRAPHS = ("CustomKG", "PrimeKG", "DemRKG")
 
 
 def auc_mode(dataset):
@@ -40,10 +40,9 @@ MRI = {
 def notebook_path(dataset, graph):
     from .paths import RUN_ROOT
     if graph == "CustomKG":
-        return RUN_ROOT / f"{dataset}三模态+CustomKG.ipynb"
+        return RUN_ROOT / f"{dataset}_3modal_CustomKG.ipynb"
     method = "PrimeKGL" if graph == "PrimeKG" else "KAMT_DemRKG"
-    kg_name = "DemRKG" if graph == "DementiaHKG" else graph
-    return work_dir(dataset, method) / f"{dataset}三模态+{kg_name}.ipynb"
+    return work_dir(dataset, method) / f"{dataset}_3modal_{graph}.ipynb"
 
 
 def model_path(dataset, graph):

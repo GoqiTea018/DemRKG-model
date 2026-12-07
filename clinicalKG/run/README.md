@@ -46,10 +46,10 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
     normal_nii_kg/
     PrimeKG/
       ADNI-PrimeKG-Raw-Entities.json
-    DementiaHKG/
-      ADNI-DementiaHKG-Embeddings.npy
-      ADNI-DementiaHKG-Entity2ID.json
-      ADNI-DementiaHKG-Entities.json
+    DemRKG/
+      ADNI-DemRKG-Embeddings.npy
+      ADNI-DemRKG-Entity2ID.json
+      ADNI-DemRKG-Entities.json
     CustomKG/
       CustomKG-ADNI.npy
       CustomKG-ADNI.txt
@@ -63,10 +63,10 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
     NC/
     PrimeKG/
       AIBL-PrimeKG-Raw-Entities.json
-    DementiaHKG/
-      AIBL-DementiaHKG-Embeddings.npy
-      AIBL-DementiaHKG-Entity2ID.json
-      AIBL-DementiaHKG-Entities.json
+    DemRKG/
+      AIBL-DemRKG-Embeddings.npy
+      AIBL-DemRKG-Entity2ID.json
+      AIBL-DemRKG-Entities.json
     CustomKG/
       CustomKG-AIBL.npy
       CustomKG-AIBL.txt
@@ -80,10 +80,10 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
     NACC_nii_no/
     PrimeKG/
       NACC-PrimeKG-Entities.json
-    DementiaHKG/
-      NACC-DementiaHKG-Embeddings.npy
-      NACC-DementiaHKG-Entity2ID.json
-      NACC-DementiaHKG-Entities.json
+    DemRKG/
+      NACC-DemRKG-Embeddings.npy
+      NACC-DemRKG-Entity2ID.json
+      NACC-DemRKG-Entities.json
     CustomKG/
       CustomKG-NACC.npy
       CustomKG-NACC.txt
@@ -99,10 +99,10 @@ Use a repository checkout and a separate data directory. Set `CLINICALKG_PROJECT
     SWEDD/
     PrimeKG/
       PPMI-PrimeKG-Entities.json
-    DementiaHKG/
-      PPMI-DementiaHKG-Embeddings.npy
-      PPMI-DementiaHKG-Entity2ID.json
-      PPMI-DementiaHKG-Entities.json
+    DemRKG/
+      PPMI-DemRKG-Embeddings.npy
+      PPMI-DemRKG-Entity2ID.json
+      PPMI-DemRKG-Entities.json
     CustomKG/
       CustomKG-PPMI.npy
       CustomKG-PPMI.txt
@@ -128,7 +128,7 @@ For ADNI, organize the extracted `MRI/` files into the three folders using the M
 To generate graph assets from scratch, set `CLINICALKG_RAW_KG` to the original PrimeKG `kg.csv`. Use the method guides below for graph generation and clinical mapping. Keep filenames and capitalization as listed.
 
 - **PrimeKGL** ([workflow](../PrimeKGL/README.md)). Place `PrimeKG-Embeddings.npy`, `PrimeKG-Entity2ID.json`, and `PrimeKG-TrainingState.json` together in `clinicalKG/shared/FullPrimeKG/` or set `CLINICALKG_FULL_PRIMEKG_DIR` to their directory. Copy each patient mapping into `<DATA_ROOT>/<DATASET>/PrimeKG/`: `ADNI-PrimeKG-Raw-Entities.json`, `AIBL-PrimeKG-Raw-Entities.json`, `NACC-PrimeKG-Entities.json`, or `PPMI-PrimeKG-Entities.json`. Seed CSVs used for mapping go in `clinicalKG/PrimeKGL/` as `<DATASET>_Seed_DementiaHKG.csv`.
-- **DemRKGL** ([workflow](../KAMT_DemRKG/README.md)). Place `<DATASET>-DementiaHKG-Embeddings.npy`, `<DATASET>-DementiaHKG-Entity2ID.json`, and `<DATASET>-DementiaHKG-Entities.json` under `<DATA_ROOT>/<DATASET>/DementiaHKG/`. For construction, place `<DATASET>_Seed_DementiaHKG.csv` in `clinicalKG/KAMT_DemRKG/`. The construction notebook writes `<DATASET>_DementiaHKG_PrimeKG_Sub.csv` and `<DATASET>-DementiaHKG-G.csv` there.
+- **DemRKGL** ([workflow](../KAMT_DemRKG/README.md)). Place `<DATASET>-DemRKG-Embeddings.npy`, `<DATASET>-DemRKG-Entity2ID.json`, and `<DATASET>-DemRKG-Entities.json` under `<DATA_ROOT>/<DATASET>/DemRKG/`. For construction, place `<DATASET>_Seed_DementiaHKG.csv` in `clinicalKG/KAMT_DemRKG/`. DemRKG was named `DementiaHKG` in earlier versions; assets that still use the former directory and file names are found without renaming. The construction notebook writes `<DATASET>_DementiaHKG_PrimeKG_Sub.csv` and `<DATASET>-DementiaHKG-G.csv` there.
 - **CustomKG**. Place `CustomKG-<DATASET>.npy` and `CustomKG-<DATASET>.txt` under `<DATA_ROOT>/<DATASET>/CustomKG/`.
 
 ## Compare methods

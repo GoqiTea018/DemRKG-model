@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent))
 from clinicalKG.run.common.evaluation import DATASET_CHOICES, GRAPHS, SEEDS, run_statistics, plot_training_curves, EVALUATION_PROTOCOL
 from clinicalKG.run.common.classification_worker import training_cells, adapt_source
+from clinicalKG.run.common.config import EXPERIMENT_TAG
 from clinicalKG.run.common.paths import result_path
 
 
@@ -50,7 +51,7 @@ class EvaluationWorkflow(unittest.TestCase):
                     writer.writerow(("dataset", "graph", "seed", "record_id", "patient_id", "y_true", "y_pred",
                                      "prob_0", "prob_1", "prob_2"))
                     for i, label in enumerate(labels):
-                        predicted = label if graph == "DementiaHKG" else (label + i % 2) % 3
+                        predicted = label if graph == "DemRKG" else (label + i % 2) % 3
                         probabilities = [0.05] * 3
                         probabilities[predicted] = 0.9
                         writer.writerow(("ADNI", graph, seed, f"r{i}", f"patient_{i // 2}", label, predicted, *probabilities))
@@ -243,6 +244,20 @@ class EvaluationWorkflow(unittest.TestCase):
         self.assertEqual(len(namespace["statistics"]), 2)
         self.assertTrue((result_path(self.output, "ADNI", None, "training_curves.png")).is_file())
         plt.close("all")
+
+    def test_results_saved_under_the_former_graph_name_are_reused(self):
+        from clinicalKG.run.common import evaluation
+        current = evaluation._graph_manifest("ADNI", "DemRKG", None)
+        tag = "_".join(("ADNI", EXPERIMENT_TAG))
+        former = Path(self.output, f"{tag}_DementiaHKG_run_manifest.json")
+        legacy = dict(current, graph="DementiaHKG", notebook_sha256="notebook-before-renaming")
+        former.write_text(json.dumps(legacy), encoding="utf-8")
+        self.assertEqual(result_path(self.output, "ADNI", "DemRKG", "run_manifest.json"), former)
+        self.assertEqual(result_path(self.output, "ADNI", "DementiaHKG", "run_manifest.json"), former)
+        self.assertTrue(evaluation._matches_saved_manifest(legacy, current))
+        self.assertFalse(evaluation._matches_saved_manifest(dict(legacy, split_sha256="other"), current))
+        self.assertEqual(list(evaluation._validate_saved_definitions(self.output, "ADNI", ("DemRKG",))), [legacy])
+        self.assertEqual(result_path(self.output, "ADNI", "DemRKG", "summary.csv").name, f"{tag}_DemRKG_summary.csv")
 
 
 if __name__ == "__main__":

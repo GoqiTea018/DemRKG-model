@@ -25,7 +25,7 @@ The diagnostic stage retrieves each patient's mapped entity embeddings, integrat
 | `<DATASET>_KAMT_DemRKG_disease_search.ipynb` | Search for relevant disease entities |
 | `<DATASET>_KAMT_DemRKG_seed_mapping.ipynb` | Align clinical fields with seed entities |
 | `<DATASET>_KAMT_DemRKG_build.ipynb` | Construct DemRKG, map patients, and train DistMult |
-| Cohort diagnostic training notebooks | Standalone training for ADNI, AIBL, NACC, and PPMI |
+| `<DATASET>_3modal_DemRKG.ipynb` | Standalone diagnostic training for ADNI, AIBL, NACC, and PPMI |
 | `<DATASET>_model.py` | Cohort-specific model implementations |
 
 ## Dataset
@@ -43,6 +43,6 @@ The [shared dataset guide](../README.md#dataset-organization) describes the ADNI
 
 Construction notebooks define the entity-type and relation filters, two-hop scoring, top-k selection, and embedding settings. The source-wise selection uses **k = 5 for ADNI and NACC** and **k = 6 for AIBL and PPMI**.
 
-Local assets include the clinical seed tables (`*_Seed_DementiaHKG.csv`), graph CSV files, patient-to-entity mappings, embeddings, and entity indices. The training workflow uses the name `DemRKG`; existing graph assets and the shared experiment runner use the internal identifier `DementiaHKG`.
+Local assets include the clinical seed tables (`*_Seed_DementiaHKG.csv`), graph CSV files, patient-to-entity mappings, embeddings, and entity indices. The construction workflow, the graph assets, and the shared experiment runner all use the name `DemRKG`. Assets generated under the former name `DementiaHKG` are still found without renaming.
 
 Diagnostic predictions, checkpoints, metrics, and curves are saved in `clinicalKG/analysis/`. See the [shared evaluation guide](../README.md#evaluation-and-statistics) for final-epoch validation metrics and paired statistical analysis.

@@ -16,7 +16,7 @@ import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
 
 from .config import SEEDS, auc_mode as dataset_auc_mode
-from .paths import result_path
+from .paths import canonical_graph, result_path
 
 
 def read_predictions(root: Path, dataset: str, graph: str):
@@ -27,7 +27,7 @@ def read_predictions(root: Path, dataset: str, graph: str):
             rows = list(csv.DictReader(handle))
         if not rows or any(int(row["seed"]) != seed for row in rows):
             raise ValueError(f"Missing rows or incorrect seed in {path}")
-        if any(row["dataset"] != dataset or row["graph"] != graph for row in rows):
+        if any(row["dataset"] != dataset or canonical_graph(row["graph"]) != graph for row in rows):
             raise ValueError(f"Dataset/graph mismatch in {path}")
         runs[seed] = {row["record_id"]: row for row in rows}
         if len(runs[seed]) != len(rows):
@@ -139,7 +139,7 @@ def main():
     args = parser.parse_args()
     if args.resamples < 100:
         parser.error("Use at least 100 resamples")
-    reference = read_predictions(args.output_root, args.dataset, "DementiaHKG")
+    reference = read_predictions(args.output_root, args.dataset, "DemRKG")
     auc_mode = dataset_auc_mode(args.dataset)
     results = []
     for graph in ("CustomKG", "PrimeKG"):
@@ -147,7 +147,7 @@ def main():
         arrays = aligned_arrays(reference, candidate, args.unit)
         result = paired_comparison(*arrays, args.metric, auc_mode,
                                    args.resamples, np.random.default_rng(args.seed))
-        results.append({"dataset": args.dataset, "proposed": "DementiaHKG",
+        results.append({"dataset": args.dataset, "proposed": "DemRKG",
                         "baseline": graph, "metric": args.metric, "unit": args.unit, **result})
     ordered = sorted(range(len(results)), key=lambda index: results[index]["p_value"])
     for rank, index in enumerate(ordered):
