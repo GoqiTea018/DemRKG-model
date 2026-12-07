@@ -707,7 +707,7 @@ class KGMultiModalPerceiver(nn.Module):
     针对 PPMI 数据集定制的异构知识图谱引导 Perceiver 模型。
     逻辑：
     1. 模态特征投影到统一维度。
-    2. 使用 kg_refiner 对 DementiaHKG 进行知识提纯。
+    2. 使用 kg_refiner 对 DemRKG 进行知识提纯。
     3. 加入 Modal Embedding 区分特征来源。
     4. 采用分层融合实现多模态与精炼知识的协同。
     """

@@ -445,7 +445,7 @@ class KGMultiModalTransformer_old(nn.Module):
 
         # ==========================================
         # 2. 知识流形投影层 (Manifold Projection)
-        # 作用：将来自 DementiaHKG 的高维(128维) TransE 先验知识等维映射至多模态语义空间
+        # 作用：将来自 DemRKG 的高维(128维) TransE 先验知识等维映射至多模态语义空间
         # ==========================================
         self.transe_proj = nn.Linear(transe_embed_dim, embed_dim)
 
@@ -555,7 +555,7 @@ class KGMultiModalTransformer_old(nn.Module):
         # 阶段 E：强制隐式知识内化与分类决策 (Forced Implicit Knowledge Internalization)
         # ==========================================
         # 【修复点 2】：强制截断原始 transe_feat 的直接拼接待，只拼接底层压缩表征和高阶影像池化结果
-        # 这逼迫模型必须通过上述的多重交叉注意力计算，去消化和内化 DementiaHKG 的知识
+        # 这逼迫模型必须通过上述的多重交叉注意力计算，去消化和内化 DemRKG 的知识
         final_combined = torch.cat(
             [
                 ab_combined.squeeze(1),   # 移除 sequence 维度: [batch, embed_dim]

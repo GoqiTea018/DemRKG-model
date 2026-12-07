@@ -449,7 +449,7 @@ class KGMultiModalTransformer_old(nn.Module):
         transe_feat = self.transe_proj(transe_embed).unsqueeze(1)  # [batch, 1, embed
 
 
-# 4.9 DementiaHKG适配的Transformer版本：增强模态间交互
+# 4.9 DemRKG适配的Transformer版本：增强模态间交互
 class KGMultiModalTransformer(nn.Module):
     """
     诊断知识引导的多模态协同交互网络 (Knowledge-Guided Multimodal Synergistic Interaction)
